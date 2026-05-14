@@ -1,0 +1,60 @@
+# Agent Configuration
+data_cleaning:
+  name: "DataCleaningAgent"
+  description: "Automatically clean and standardize logistics data from CSV files"
+  accuracy_target: 99.8
+
+anomaly_detection:
+  name: "AnomalyDetectionAgent"
+  description: "Detect and classify logistics exceptions using LLM"
+  threshold_hours: 72
+  llm_model: "gpt-4"
+  temperature: 0.3
+
+report_generation:
+  name: "ReportGenerationAgent"
+  description: "Generate markdown and Excel reports from analysis results"
+  output_formats:
+    - markdown
+    - excel
+  include_charts: true
+
+# Email Configuration
+email:
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  use_tls: true
+  sender_email: "your_email@gmail.com"
+  sender_password: "your_app_password"
+  recipient_emails:
+    - "manager@company.com"
+    - "analyst@company.com"
+  subject_template: "物流异常周报 - {date}"
+
+# LLM Configuration
+llm:
+  provider: "openai"
+  model: "gpt-4"
+  temperature: 0.3
+  max_tokens: 2000
+  api_key: "${OPENAI_API_KEY}"
+
+# Data Configuration
+data:
+  input_dir: "data/input"
+  output_dir: "data/output"
+  archive_dir: "data/archive"
+  anomaly_categories:
+    - "海关扣留"
+    - "天气延误"
+    - "丢件"
+    - "地址错误"
+    - "客户拒收"
+    - "其他"
+
+# Processing Configuration
+processing:
+  batch_size: 100
+  max_retries: 3
+  timeout_seconds: 300
+  enable_parallel_processing: true
